@@ -55,7 +55,9 @@ class PredictionPipeline:
     def _get_explainer(self):
         if self._explainer is None:
             import shap
-            self._explainer = shap.TreeExplainer(self.model)
+            # Modern unified API — avoids the legacy TreeExplainer model-dump
+            # parser that fails with newer XGBoost ("could not convert '[5E-1]'").
+            self._explainer = shap.Explainer(self.model)
         return self._explainer
 
     def predict(self, payload: dict, explain: bool = True) -> dict:
@@ -80,27 +82,24 @@ class PredictionPipeline:
         return result
 
     def _shap_contributions(self, X: pd.DataFrame):
-        """Return top sensor contributions toward the failure class.
+        """Return per-sensor contributions toward the failure class.
 
-        Each item: {feature, value, direction}. `value` is the signed SHAP value
-        (positive = pushes toward failure); the UI sorts by magnitude.
-        One-hot Type_* columns are collapsed back into a single 'Quality class'.
+        Uses SHAP's modern Explainer, which returns an Explanation object.
+        One-hot Type_* columns are collapsed into a single 'Quality class'.
         """
-        import shap  # noqa: F401
-
         Xt = self.pre.transform(X)
         if hasattr(Xt, "toarray"):
             Xt = Xt.toarray()
 
-        vals = self._get_explainer().shap_values(Xt)
-        # Binary TreeExplainer may return a list [class0, class1]; take class 1.
-        if isinstance(vals, list):
-            vals = vals[1]
-        vals = np.asarray(vals)[0]                  # single row
+        explanation = self._get_explainer()(Xt)
+        vals = np.asarray(explanation.values)
+        # Shape can be (1, n_features) or (1, n_features, n_classes).
+        vals = vals[0]
+        if vals.ndim > 1:
+            vals = vals[:, -1]                      # last class = failure
 
         names = self._names or [f"f{i}" for i in range(len(vals))]
 
-        # Aggregate by friendly label (collapses Type_L / Type_M / Type_H).
         agg = {}
         for name, v in zip(names, vals):
             label = _friendly(name)
