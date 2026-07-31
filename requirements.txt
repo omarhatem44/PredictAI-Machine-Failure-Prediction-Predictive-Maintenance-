@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
+shap
+matplotlib
+joblib
+pyyaml
+ucimlrepo
+mlflow
+flask
+flask-cors
+gunicorn
+pytest

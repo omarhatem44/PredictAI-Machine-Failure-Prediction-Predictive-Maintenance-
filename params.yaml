@@ -1,0 +1,27 @@
+data:
+  uci_id: 601
+  target_column: "Machine failure"
+  leakage_columns: ["TWF", "HDF", "PWF", "OSF", "RNF"]
+  id_columns: ["UDI", "Product ID"]
+  categorical: ["Type"]
+  test_size: 0.2
+  random_state: 42
+
+model:
+  algorithm: "xgboost"
+  imbalance_strategy: "scale_pos_weight"
+  xgboost:
+    n_estimators: 400
+    max_depth: 5
+    learning_rate: 0.05
+    subsample: 0.9
+    colsample_bytree: 0.9
+    eval_metric: "aucpr"
+  target_precision: 0.90
+
+evaluation:
+  primary_metric: "pr_auc"
+
+mlflow:
+  experiment_name: "predictai-machine-failure"
+  registered_model_name: "PredictAI-FailureClassifier"
