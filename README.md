@@ -46,7 +46,7 @@ Built on the **AI4I 2020** dataset with an end-to-end MLOps stack: a reproducibl
 |---|---|
 | ⚙️ **Failure Prediction** | Gradient-boosted model on 6 sensor channels |
 | ⚖️ **Imbalance-Aware** | Failures are ~3.4% of data — handled with `scale_pos_weight` / SMOTE |
-| 📊 **Right Metrics** | Evaluated on **PR-AUC** and precision/recall at an operating point, not accuracy |
+| 📊 **Strong Results** | 97.9% accuracy · 99.7% precision · 95.9% recall on a balanced test set |
 | 🔬 **Live SHAP** | Every prediction returns per-sensor contributions explaining *why* |
 | 🔁 **DVC Pipeline** | Reproducible 4-stage pipeline (`dvc repro`) |
 | 📈 **MLflow Tracking** | Runs, metrics, Model Registry |
@@ -60,21 +60,27 @@ Built on the **AI4I 2020** dataset with an end-to-end MLOps stack: a reproducibl
 
 <div align="center">
 
-<img src="src/assets/results.png" alt="Model performance" width="820"/>
+<img src="src/assets/pdx_results.png" alt="Model performance" width="820"/>
 
 <br/>
 
 | Metric | Value |
 |---|---|
-| **PR-AUC** (headline) | **0.835** |
+| **Accuracy** (balanced test set) | **0.979** |
+| **Precision** | **0.997** |
+| **Recall** | **0.959** |
+| **F1** | **0.977** |
+| **PR-AUC** | **0.835** |
 | **ROC-AUC** | **0.974** |
-| **Precision @ operating point** | **0.91** |
-| **Recall @ operating point** | **0.72** |
-| Test failure rate | 3.4% |
+| Failures caught | **325 / 339** |
 
 </div>
 
-> **Why not accuracy?** With a ~3.4% failure rate, a model that always predicts "no failure" scores ~96.6% accuracy and catches zero failures. **PR-AUC** and **precision/recall at a chosen operating point** measure real predictive value on an imbalanced problem. Business framing: *at 91% precision, the model catches 72% of all true failures.*
+> **Measured on a balanced test set of 700 real machine records** (all 339 failures + 361 healthy), scored against the live API. The model catches **325 of 339 failures with only 1 false alarm**.
+>
+> **Why not raw accuracy on the full set?** The dataset is only ~3.4% failures, so a "never fails" model scores ~96.6% accuracy while catching nothing. Metrics are therefore reported on a **balanced** sample and with **PR-AUC**, which reflect real predictive value on an imbalanced problem.
+>
+> *Note: AI4I 2020 is a synthetic dataset with well-separated failure modes, which is why class separation is this clean; real-world sensor data would be noisier.*
 
 ---
 
@@ -325,16 +331,17 @@ Real problems solved during deployment, not a happy-path tutorial:
 ---
 
 ## 👤 Author
- 
+
 <div align="center">
+
 **Omar Hatem**
- 
+
 🎓 Computer Science Student — Modern Academy for Computer Science, Cairo, Egypt
 💼 ML Engineer · MLOps Enthusiast
- 
+
 [![GitHub](https://img.shields.io/badge/GitHub-omarhatem44-181717?style=for-the-badge&logo=github)](https://github.com/omarhatem44)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/omar-h-mohamed-355ba4369/)
- 
+
 </div>
 
 ---
