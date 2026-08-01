@@ -28,7 +28,7 @@
 <!-- HERO — replace with a screenshot/GIF of the live UI: save as assets/demo.png and uncomment -->
 <!-- <img src="assets/demo.png" alt="PredictAI live UI" width="820"/> -->
 
-<img src="assets/architecture.png" alt="System architecture" width="920"/>
+<img src="src/assets/architecture.png" alt="System architecture" width="920"/>
 
 ---
 
@@ -60,7 +60,7 @@ Built on the **AI4I 2020** dataset with an end-to-end MLOps stack: a reproducibl
 
 <div align="center">
 
-<img src="assets/results.png" alt="Model performance" width="820"/>
+<img src="src/assets/results.png" alt="Model performance" width="820"/>
 
 <br/>
 
@@ -81,7 +81,7 @@ Built on the **AI4I 2020** dataset with an end-to-end MLOps stack: a reproducibl
 ## 🏗️ System Architecture
 
 <div align="center">
-<img src="assets/architecture.png" alt="Full architecture" width="960"/>
+<img src="src/assets/architecture.png" alt="Full architecture" width="960"/>
 </div>
 
 <details>
@@ -325,17 +325,16 @@ Real problems solved during deployment, not a happy-path tutorial:
 ---
 
 ## 👤 Author
-
+ 
 <div align="center">
-
 **Omar Hatem**
-
+ 
 🎓 Computer Science Student — Modern Academy for Computer Science, Cairo, Egypt
 💼 ML Engineer · MLOps Enthusiast
-
+ 
 [![GitHub](https://img.shields.io/badge/GitHub-omarhatem44-181717?style=for-the-badge&logo=github)](https://github.com/omarhatem44)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/omar-hatem-44)
-
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/omar-h-mohamed-355ba4369/)
+ 
 </div>
 
 ---
