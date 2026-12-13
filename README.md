@@ -36,6 +36,8 @@
 
 ## 🔍 Overview
 
+> 🎥 Building this project step by step on YouTube: [omarhatem44/predictai](https://github.com/omarhatem44/predictai), one Git tag per episode.
+
 **PredictAI** takes a machine's live sensor readings — air temperature, process temperature, rotational speed, torque, tool wear, and product quality class — and predicts the **probability of imminent failure**, so maintenance can be scheduled *before* a breakdown rather than after.
 
 Built on the **AI4I 2020** dataset with an end-to-end MLOps stack: a reproducible DVC pipeline, MLflow experiment tracking, a hardened Flask inference API that returns **live SHAP explanations**, Docker containerization, and a public HTTPS endpoint behind Nginx with an auto-renewing Let's Encrypt certificate.
@@ -334,13 +336,13 @@ Real problems solved during deployment, not a happy-path tutorial:
 
 <div align="center">
 
-**Omar Hatem**
+**Omar Hatem Mohamed**
 
 🎓 Computer Science Student — Modern Academy for Computer Science, Cairo, Egypt
 💼 ML Engineer · MLOps Enthusiast
 
 [![GitHub](https://img.shields.io/badge/GitHub-omarhatem44-181717?style=for-the-badge&logo=github)](https://github.com/omarhatem44)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/omar-h-mohamed-355ba4369/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/omar-hatem-mohamed)
 
 </div>
 
